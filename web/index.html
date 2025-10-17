@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Веб аудиоплеер</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <aside class="playlist" id="playlist">
+      <h2>Список треков</h2>
+      <div class="playlist-controls">
+        <button id="toggle-reorder" class="btn">Перемещать треки</button>
+      </div>
+      <ul id="tracks" class="tracks">
+        <li class="track" draggable="false" data-src="treks/9mice - Famous.mp3" data-cover="oblojki/9mice-9mm.jpg" data-title="Famous" data-artist="9mice">
+          <img class="track-thumb" src="oblojki/9mice-9mm.jpg" alt="cover 1" />
+          <div class="track-meta">
+            <div class="track-title">Famous</div>
+            <div class="track-artist">9mice</div>
+          </div>
+        </li>
+        <li class="track" draggable="false" data-src="treks/9mice - Jenna.mp3" data-cover="oblojki/9mice-9mm.jpg" data-title="Jenna" data-artist="9mice">
+          <img class="track-thumb" src="oblojki/9mice-9mm.jpg" alt="cover 2" />
+          <div class="track-meta">
+            <div class="track-title">Jenna</div>
+            <div class="track-artist">9mice</div>
+          </div>
+        </li>
+        <li class="track" draggable="false" data-src="treks/9mice - Nirvana.mp3" data-cover="oblojki/9mice-9mm.jpg" data-title="Nirvana" data-artist="9mice">
+          <img class="track-thumb" src="oblojki/9mice-9mm.jpg" alt="cover 3" />
+          <div class="track-meta">
+            <div class="track-title">Nirvana</div>
+            <div class="track-artist">9mice</div>
+          </div>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="player" id="player">
+      <div class="player-inner">
+        <div class="cover-wrap">
+          <img id="cover" src="covers/cover1.jpg" alt="Обложка" />
+        </div>
+        <div class="info">
+          <div id="title" class="title">Выберите трек</div>
+          <div id="artist" class="artist">—</div>
+
+          <div class="controls">
+            <button id="prev" class="btn">⟲</button>
+            <button id="play" class="btn">►</button>
+            <button id="pause" class="btn">❚❚</button>
+            <button id="next" class="btn">⟳</button>
+          </div>
+
+          <div class="volume-row">
+            <label for="volume">Громкость</label>
+            <input id="volume" type="range" min="0" max="1" step="0.01" value="1" />
+          </div>
+
+          <div class="progress-row">
+            <span id="current-time">0:00</span>
+            <input id="progress" type="range" min="0" max="100" value="0" />
+            <span id="duration">0:00</span>
+          </div>
+        </div>
+      </div>
+      <audio id="audio"></audio>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
